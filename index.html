@@ -144,7 +144,6 @@
     .btn-mint { background: var(--mint); }
     .btn-sky { background: var(--sky); }
     .btn-rose { background: var(--rose); }
-    .btn-lavender { background: var(--lavender); }
     .btn-white { background: #fff; }
     .btn-sm { padding: 7px 12px; font-size: 0.84rem; border-radius: 12px; }
     .btn-block { width: 100%; }
@@ -175,37 +174,6 @@
       display: flex;
       align-items: center;
       gap: 8px;
-    }
-
-    /* Segmented Mode Toggle */
-    .mode-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: #f5ede1;
-      border: 2.5px solid var(--ink);
-      border-radius: 14px;
-      padding: 5px;
-      margin-bottom: 12px;
-    }
-
-    .mode-tab {
-      font-family: "Fredoka", sans-serif;
-      font-size: 0.86rem;
-      font-weight: 600;
-      padding: 7px 10px;
-      border-radius: 10px;
-      border: 2px solid transparent;
-      background: transparent;
-      cursor: pointer;
-      color: var(--muted);
-    }
-
-    .mode-tab.active {
-      background: #fff;
-      color: var(--ink);
-      border-color: var(--ink);
-      box-shadow: 2px 2px 0 var(--ink);
     }
 
     /* Form */
@@ -241,16 +209,6 @@
       font-size: 0.8rem;
       font-weight: 800;
       margin-top: 4px;
-    }
-
-    .code-tip-box {
-      background: var(--lavender);
-      border: 2px solid var(--ink);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 10px;
     }
 
     /* Pickers */
@@ -318,26 +276,19 @@
     .info-box:last-child { margin-bottom: 0; }
     .info-box strong { display: block; font-family: "Fredoka", sans-serif; font-size: 0.85rem; margin-bottom: 3px; }
 
-    /* URL Output */
+    /* Simplified URL Output */
     .url-box {
-      width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem;
+      width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem;
       background: #fffdf8; border: 2.5px solid var(--ink); border-radius: 12px;
-      padding: 10px; word-break: break-all; min-height: 68px; resize: vertical; margin-bottom: 10px;
+      padding: 10px; word-break: break-all; min-height: 68px; resize: vertical; margin-bottom: 12px;
     }
-
-    .meter-wrap { margin: 8px 0 12px; }
-    .meter-label { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 800; margin-bottom: 5px; gap: 8px; flex-wrap: wrap; }
-    .meter-bar { height: 12px; border-radius: 999px; border: 2px solid var(--ink); background: #f3ece2; overflow: hidden; }
-    .meter-fill { height: 100%; width: 20%; background: var(--mint); transition: width 0.2s ease, background 0.2s ease; }
-
-    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .qr-wrap {
       margin-top: 14px; display: flex; align-items: center; gap: 14px;
       background: #fffdf8; border: 2px dashed var(--ink); border-radius: 16px; padding: 12px;
     }
     .qr-wrap img {
-      width: 96px; height: 96px; border-radius: 10px; border: 2px solid var(--ink);
+      width: 104px; height: 104px; border-radius: 10px; border: 2px solid var(--ink);
       background: #fff; flex-shrink: 0;
     }
 
@@ -400,6 +351,15 @@
               <div class="swatch-row" id="themePicker"></div>
             </div>
 
+            <div class="field full">
+              <label for="petPhoto">Photo URL (optional)</label>
+              <input id="petPhoto" type="url" placeholder="https://i.imgur.com/example.jpg" />
+              <span class="hint">Short permanent image links only—long Instagram/Facebook CDN URLs are skipped to keep your NFC link short.</span>
+              <div class="warn-box hidden" id="photoWarning">
+                ⚠️ This photo link is too long or from an expiring social CDN (like Instagram/Facebook). It was skipped from the NFC link so your tag stays short.
+              </div>
+            </div>
+
             <div class="field">
               <label for="petName">Pet Name *</label>
               <input id="petName" type="text" placeholder="e.g. Mochi" maxlength="32" />
@@ -449,19 +409,10 @@
               <label for="petNotes">Allergies / Care Notes</label>
               <textarea id="petNotes" placeholder="Allergic to chicken! Please offer water and call my human." maxlength="160"></textarea>
             </div>
-
-            <div class="field full">
-              <label for="petPhoto">Photo URL (optional)</label>
-              <input id="petPhoto" type="url" placeholder="https://i.imgur.com/example.jpg" />
-              <span class="hint">In <strong>Direct Link</strong> mode, long Instagram/Facebook CDN links are skipped automatically so your NFC tag stays short. In <strong>Short Code</strong> mode, any image link works inside <code>tags.json</code>!</span>
-              <div class="warn-box hidden" id="photoWarning">
-                ⚠️ This photo link is long or from an expiring social CDN (like Instagram/Facebook). It's skipped in Direct Link mode to keep your NFC link short—use <strong>Short Code</strong> mode (<code>tags.json</code>) or a short permanent link instead.
-              </div>
-            </div>
           </div>
         </section>
 
-        <!-- RIGHT: PREVIEW + LINK GENERATOR -->
+        <!-- RIGHT: PREVIEW + CLEAN LINK GENERATOR -->
         <div class="right-stack">
           <section class="pet-card" id="previewCard">
             <div class="pet-avatar" id="prevAvatar">🐶</div>
@@ -482,40 +433,11 @@
           <section class="bento-card">
             <div class="section-head">
               <h2>🏷️ Your NFC Tag Link</h2>
-              <span class="badge-pill" id="chipBadge">Fits NTAG215</span>
-            </div>
-
-            <div class="mode-tabs" role="tablist">
-              <button class="mode-tab active" id="tabDirect" type="button">Direct Link (?pet=...)</button>
-              <button class="mode-tab" id="tabCode" type="button">Short Code (?code=...)</button>
-            </div>
-
-            <div id="codeModePanel" class="hidden">
-              <div class="field" style="margin-bottom: 8px;">
-                <label for="shortCode">Custom Tag Code</label>
-                <input id="shortCode" type="text" placeholder="e.g. mochi01" maxlength="16" />
-              </div>
-              <div class="code-tip-box">
-                Tiny link (~38 bytes — fits every NTAG213!). Click <strong>Copy tags.json</strong> below and paste it into a <code>tags.json</code> file in your GitHub repo root.
-              </div>
             </div>
 
             <textarea class="url-box" id="generatedUrl" readonly></textarea>
 
-            <div class="meter-wrap">
-              <div class="meter-label">
-                <span id="byteCount">0 bytes</span>
-                <span>NTAG213: 144 B • NTAG215: 504 B • NTAG216: 888 B</span>
-              </div>
-              <div class="meter-bar"><div class="meter-fill" id="meterFill"></div></div>
-            </div>
-
-            <div class="btn-row">
-              <button class="btn btn-mint" id="btnCopyUrl" type="button">📋 Copy Link</button>
-              <button class="btn btn-sky" id="btnWriteNfc" type="button">📲 Write NFC</button>
-              <button class="btn btn-lavender btn-sm hidden" id="btnCopyJson" type="button">{ } Copy tags.json</button>
-              <button class="btn btn-white btn-sm" id="btnReset" type="button">↺ Reset</button>
-            </div>
+            <button class="btn btn-mint btn-block" id="btnCopyUrl" type="button">📋 Copy Link</button>
 
             <div class="qr-wrap">
               <img id="qrImg" alt="QR code preview for pet tag URL" />
@@ -584,8 +506,6 @@
     const TRAITS = ["Friendly", "Shy", "Loves Treats", "Microchipped", "Vaccinated", "Needs Meds"];
 
     const DEFAULT_STATE = {
-      mode: "direct", // "direct" | "code"
-      code: "mochi01",
       name: "Mochi",
       breed: "Golden Retriever",
       age: "2 yrs • 18 kg",
@@ -606,7 +526,7 @@
 
     function loadDraft() {
       try {
-        const s = localStorage.getItem("pawtag_draft_v4");
+        const s = localStorage.getItem("pawtag_draft_v5");
         return s ? { ...DEFAULT_STATE, ...JSON.parse(s) } : { ...DEFAULT_STATE };
       } catch {
         return { ...DEFAULT_STATE };
@@ -615,7 +535,7 @@
 
     function saveDraft() {
       try {
-        localStorage.setItem("pawtag_draft_v4", JSON.stringify(state));
+        localStorage.setItem("pawtag_draft_v5", JSON.stringify(state));
       } catch {}
     }
 
@@ -710,15 +630,8 @@
       }
     }
 
-    function getCleanCode() {
-      return (state.code || "pet01").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "") || "pet01";
-    }
-
     function getShareUrl() {
       const base = window.location.origin + window.location.pathname;
-      if (state.mode === "code") {
-        return `${base}?code=${getCleanCode()}`;
-      }
       return `${base}?pet=${encodeCompactPayload(state)}`;
     }
 
@@ -760,7 +673,7 @@
     }
 
     function syncInputs() {
-      $("shortCode").value = state.code || "";
+      $("petPhoto").value = state.photo || "";
       $("petName").value = state.name || "";
       $("petBreed").value = state.breed || "";
       $("petAge").value = state.age || "";
@@ -770,20 +683,12 @@
       $("petTagline").value = state.tagline || "";
       $("ownerAddress").value = state.address || "";
       $("petNotes").value = state.notes || "";
-      $("petPhoto").value = state.photo || "";
     }
 
     function updateAll() {
-      const isCodeMode = state.mode === "code";
-      $("tabDirect").classList.toggle("active", !isCodeMode);
-      $("tabCode").classList.toggle("active", isCodeMode);
-      $("codeModePanel").classList.toggle("hidden", !isCodeMode);
-      $("btnCopyJson").classList.toggle("hidden", !isCodeMode);
-
       const badPhoto = isBadPhotoUrl((state.photo || "").trim());
-      $("photoWarning").classList.toggle("hidden", !(badPhoto && !isCodeMode));
+      $("photoWarning").classList.toggle("hidden", !badPhoto);
 
-      // Live preview
       $("previewCard").style.background = state.theme;
       setAvatar($("prevAvatar"), state, true);
       $("prevName").textContent = state.name || "Your Pet";
@@ -793,20 +698,8 @@
       $("prevOwner").textContent = [state.owner, state.phone].filter(Boolean).join(" • ") || "Add owner contact";
       $("prevNotes").textContent = state.notes || "No special notes";
 
-      // URL & capacity meter
       const url = getShareUrl();
       $("generatedUrl").value = url;
-      const bytes = new TextEncoder().encode(url).length;
-      $("byteCount").textContent = `${bytes} bytes`;
-      $("meterFill").style.width = `${Math.min(100, Math.round((bytes / 888) * 100))}%`;
-
-      const badge = $("chipBadge");
-      const fill = $("meterFill");
-      if (bytes <= 144) { badge.textContent = "Fits NTAG213 ✓"; badge.style.background = "#C9F2E3"; fill.style.background = "#6BD6B0"; }
-      else if (bytes <= 504) { badge.textContent = "Fits NTAG215 ✓"; badge.style.background = "#FFF1B8"; fill.style.background = "#FFD166"; }
-      else if (bytes <= 888) { badge.textContent = "Needs NTAG216"; badge.style.background = "#FFD6BA"; fill.style.background = "#FF9F68"; }
-      else { badge.textContent = "Too long!"; badge.style.background = "#FFD6E0"; fill.style.background = "#FF6B8B"; }
-
       $("qrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(url)}`;
     }
 
@@ -868,40 +761,13 @@
       }
     }
 
-    // Tabs
-    $("tabDirect").onclick = () => { state.mode = "direct"; saveDraft(); updateAll(); };
-    $("tabCode").onclick = () => { state.mode = "code"; saveDraft(); updateAll(); };
-
-    // Copy buttons
     $("btnCopyUrl").onclick = () => copyText($("generatedUrl").value, "NFC link copied! 🐾");
     $("btnCopyTop").onclick = () => copyText($("generatedUrl").value, "NFC link copied! 🐾");
-    $("btnCopyJson").onclick = () => {
-      const entry = {
-        [getCleanCode()]: {
-          name: state.name,
-          breed: state.breed,
-          age: state.age,
-          tagline: state.tagline,
-          emoji: state.emoji,
-          theme: state.theme,
-          traits: state.traits,
-          owner: state.owner,
-          phone: state.phone,
-          social: state.social,
-          address: state.address,
-          notes: state.notes,
-          photo: state.photo
-        }
-      };
-      copyText(JSON.stringify(entry, null, 2), "Copied tags.json entry! 📄");
-    };
 
-    // Input bindings
     [
-      ["shortCode", "code"], ["petName", "name"], ["petBreed", "breed"], ["petAge", "age"],
+      ["petPhoto", "photo"], ["petName", "name"], ["petBreed", "breed"], ["petAge", "age"],
       ["ownerName", "owner"], ["ownerPhone", "phone"], ["ownerSocial", "social"],
-      ["petTagline", "tagline"], ["ownerAddress", "address"], ["petNotes", "notes"],
-      ["petPhoto", "photo"]
+      ["petTagline", "tagline"], ["ownerAddress", "address"], ["petNotes", "notes"]
     ].forEach(([id, key]) => {
       $(id).addEventListener("input", (e) => {
         state[key] = e.target.value;
@@ -909,15 +775,6 @@
         updateAll();
       });
     });
-
-    $("btnReset").onclick = () => {
-      state = { ...DEFAULT_STATE };
-      saveDraft();
-      syncInputs();
-      renderPickers();
-      updateAll();
-      showToast("Reset to Mochi sample!");
-    };
 
     $("btnPreviewFound").onclick = () => showFoundView(state, "👀 Preview: What someone sees when scanning your NFC tag");
 
@@ -927,21 +784,6 @@
       $("builderView").classList.remove("hidden");
     };
 
-    $("btnWriteNfc").onclick = async () => {
-      if (!("NDEFReader" in window)) {
-        showToast("Use the free NFC Tools app on iPhone/Android to write!");
-        return;
-      }
-      try {
-        const ndef = new NDEFReader();
-        await ndef.write({ records: [{ recordType: "url", data: $("generatedUrl").value }] });
-        showToast("Written to NFC tag! 🎉");
-      } catch {
-        showToast("NFC write canceled or tag out of range.");
-      }
-    };
-
-    // Boot
     (async () => {
       const params = new URLSearchParams(window.location.search);
       const code = params.get("code");
@@ -958,11 +800,6 @@
             }
           }
         } catch {}
-        showFoundView(
-          { name: "Tag Not Linked Yet", emoji: "🏷️", theme: "#FFF1B8", tagline: `Code "${code}" was not found in tags.json yet.`, notes: "Add this code to tags.json in your GitHub repo to activate this tag." },
-          "⚠️ Unlinked NFC tag code"
-        );
-        return;
       }
 
       if (pet) {
