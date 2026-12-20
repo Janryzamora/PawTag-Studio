@@ -17,6 +17,7 @@
       --accent: #ffd6ba;
       --mint: #c9f2e3;
       --sky: #d4eaff;
+      --lavender: #e8dcff;
       --rose: #ffd6e0;
       --butter: #fff1b8;
       --border: 3px solid var(--ink);
@@ -36,8 +37,8 @@
     }
 
     @keyframes stickerDrift {
-      0%, 100% { transform: translateY(0px) rotate(-1deg); }
-      50% { transform: translateY(-3px) rotate(1deg); }
+      0%, 100% { transform: translateY(0px) rotate(-0.8deg); }
+      50% { transform: translateY(-3px) rotate(0.8deg); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -58,7 +59,7 @@
     }
 
     h1, h2, h3, .font-display { font-family: "Fredoka", system-ui, sans-serif; letter-spacing: -0.01em; }
-    .container { max-width: 1080px; margin: 0 auto; }
+    .container { max-width: 1100px; margin: 0 auto; }
     .hidden { display: none !important; }
 
     .bento-card {
@@ -78,11 +79,13 @@
       border: 2.5px solid var(--ink);
       border-radius: 999px;
       padding: 5px 12px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 800;
       box-shadow: 2px 2px 0 var(--ink);
+      white-space: nowrap;
     }
 
+    /* Header */
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -100,31 +103,32 @@
     .brand { display: flex; align-items: center; gap: 12px; }
 
     .brand-icon {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 15px;
       background: var(--accent);
       border: 2.5px solid var(--ink);
       box-shadow: 3px 3px 0 var(--ink);
       display: grid;
       place-items: center;
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       animation: floatBob 3.2s ease-in-out infinite;
     }
 
-    .brand h1 { font-size: 1.45rem; line-height: 1.1; }
+    .brand h1 { font-size: 1.48rem; line-height: 1.1; }
     .brand p { font-size: 0.88rem; color: var(--muted); font-weight: 700; }
     .topbar-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
+    /* Buttons */
     .btn {
       font-family: "Fredoka", sans-serif;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 600;
       color: var(--ink);
       background: var(--accent);
       border: 2.5px solid var(--ink);
       border-radius: 14px;
-      padding: 10px 16px;
+      padding: 9px 15px;
       cursor: pointer;
       box-shadow: var(--shadow-sm);
       display: inline-flex;
@@ -140,16 +144,71 @@
     .btn-mint { background: var(--mint); }
     .btn-sky { background: var(--sky); }
     .btn-rose { background: var(--rose); }
+    .btn-lavender { background: var(--lavender); }
     .btn-white { background: #fff; }
-    .btn-sm { padding: 7px 12px; font-size: 0.86rem; border-radius: 12px; }
+    .btn-sm { padding: 7px 12px; font-size: 0.84rem; border-radius: 12px; }
     .btn-block { width: 100%; }
 
-    .bento-grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 20px; align-items: start; }
-    @media (max-width: 860px) { .bento-grid { grid-template-columns: 1fr; } }
+    /* Main Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1.22fr 0.98fr;
+      gap: 20px;
+      align-items: start;
+    }
 
-    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-    .section-head h2 { font-size: 1.2rem; display: flex; align-items: center; gap: 8px; }
+    @media (max-width: 880px) {
+      .bento-grid { grid-template-columns: 1fr; }
+    }
 
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: 1.18rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Segmented Mode Toggle */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #f5ede1;
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 5px;
+      margin-bottom: 12px;
+    }
+
+    .mode-tab {
+      font-family: "Fredoka", sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .mode-tab.active {
+      background: #fff;
+      color: var(--ink);
+      border-color: var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    /* Form */
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
 
@@ -167,71 +226,153 @@
       border-radius: 13px;
       padding: 9px 12px;
       outline: none;
+      width: 100%;
     }
 
     .field input:focus, .field textarea:focus { background: #fff; box-shadow: 0 0 0 3px var(--accent); }
-    .field textarea { resize: vertical; min-height: 68px; }
+    .field textarea { resize: vertical; min-height: 66px; }
     .hint { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
 
+    .warn-box {
+      background: var(--rose);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .code-tip-box {
+      background: var(--lavender);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    /* Pickers */
     .emoji-row, .swatch-row, .trait-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
     .emoji-btn {
       width: 38px; height: 38px; border-radius: 12px; border: 2px solid var(--ink);
       background: #fff; font-size: 1.2rem; cursor: pointer; display: grid; place-items: center;
       box-shadow: 2px 2px 0 var(--ink);
+      transition: transform 0.1s ease;
     }
+    .emoji-btn:hover { transform: translateY(-2px); }
     .emoji-btn.active { background: var(--accent); transform: translateY(-2px); }
-    .swatch { width: 30px; height: 30px; border-radius: 50%; border: 2.5px solid var(--ink); cursor: pointer; box-shadow: 2px 2px 0 var(--ink); }
+
+    .swatch {
+      width: 30px; height: 30px; border-radius: 50%; border: 2.5px solid var(--ink);
+      cursor: pointer; box-shadow: 2px 2px 0 var(--ink);
+    }
     .swatch.active { outline: 3px solid var(--ink); outline-offset: 2px; }
-    .trait-chip { font-family: "Nunito", sans-serif; font-size: 0.8rem; font-weight: 800; padding: 5px 11px; border-radius: 999px; border: 2px solid var(--ink); background: #fff; cursor: pointer; box-shadow: 2px 2px 0 var(--ink); }
+
+    .trait-chip {
+      font-family: "Nunito", sans-serif; font-size: 0.8rem; font-weight: 800;
+      padding: 5px 11px; border-radius: 999px; border: 2px solid var(--ink);
+      background: #fff; cursor: pointer; box-shadow: 2px 2px 0 var(--ink);
+    }
     .trait-chip.active { background: var(--mint); }
 
+    /* Right Stack */
     .right-stack { display: flex; flex-direction: column; gap: 20px; }
-    .pet-card { background: var(--accent); border: var(--border); border-radius: 26px; box-shadow: var(--shadow); padding: 20px; text-align: center; }
 
-    .pet-avatar {
-      width: 96px; height: 96px; margin: 0 auto 12px; border-radius: 50%;
-      border: 3px solid var(--ink); background: #fff; box-shadow: 4px 4px 0 var(--ink);
-      display: grid; place-items: center; font-size: 3rem; overflow: hidden;
-      animation: gentleWiggle 3.6s ease-in-out infinite;
+    .pet-card {
+      background: var(--accent);
+      border: var(--border);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+      text-align: center;
     }
 
+    .pet-avatar {
+      width: 100px; height: 100px; margin: 0 auto 12px; border-radius: 50%;
+      border: 3px solid var(--ink); background: #fff; box-shadow: 4px 4px 0 var(--ink);
+      display: grid; place-items: center; font-size: 3.1rem; overflow: hidden;
+      animation: gentleWiggle 3.6s ease-in-out infinite;
+    }
     .pet-avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .pet-name { font-size: 1.75rem; line-height: 1.1; margin-bottom: 4px; }
+
+    .pet-name { font-size: 1.78rem; line-height: 1.1; margin-bottom: 4px; }
     .pet-meta { font-size: 0.92rem; font-weight: 800; color: #463a33; margin-bottom: 8px; }
-    .pet-tagline { font-size: 0.92rem; font-weight: 700; background: rgba(255,255,255,0.72); border: 2px solid var(--ink); border-radius: 14px; padding: 8px 12px; margin-bottom: 12px; }
+    .pet-tagline {
+      font-size: 0.92rem; font-weight: 700; background: rgba(255,255,255,0.78);
+      border: 2px solid var(--ink); border-radius: 14px; padding: 8px 12px; margin-bottom: 12px;
+    }
     .pet-traits { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 14px; }
-    .pet-trait-pill { background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 4px 10px; font-size: 0.78rem; font-weight: 800; }
-    .info-box { background: #fff; border: 2.5px solid var(--ink); border-radius: 16px; padding: 12px; text-align: left; margin-bottom: 12px; box-shadow: 3px 3px 0 var(--ink); font-size: 0.9rem; font-weight: 700; }
+    .pet-trait-pill {
+      background: #fff; border: 2px solid var(--ink); border-radius: 999px;
+      padding: 4px 10px; font-size: 0.78rem; font-weight: 800;
+    }
+
+    .info-box {
+      background: #fff; border: 2.5px solid var(--ink); border-radius: 16px;
+      padding: 12px; text-align: left; margin-bottom: 12px;
+      box-shadow: 3px 3px 0 var(--ink); font-size: 0.9rem; font-weight: 700;
+    }
+    .info-box:last-child { margin-bottom: 0; }
     .info-box strong { display: block; font-family: "Fredoka", sans-serif; font-size: 0.85rem; margin-bottom: 3px; }
 
-    .url-box { width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; background: #fffdf8; border: 2.5px solid var(--ink); border-radius: 12px; padding: 10px; word-break: break-all; min-height: 66px; resize: vertical; margin-bottom: 10px; }
-    .meter-wrap { margin: 10px 0 12px; }
-    .meter-label { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 800; margin-bottom: 5px; }
+    /* URL Output */
+    .url-box {
+      width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem;
+      background: #fffdf8; border: 2.5px solid var(--ink); border-radius: 12px;
+      padding: 10px; word-break: break-all; min-height: 68px; resize: vertical; margin-bottom: 10px;
+    }
+
+    .meter-wrap { margin: 8px 0 12px; }
+    .meter-label { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 800; margin-bottom: 5px; gap: 8px; flex-wrap: wrap; }
     .meter-bar { height: 12px; border-radius: 999px; border: 2px solid var(--ink); background: #f3ece2; overflow: hidden; }
     .meter-fill { height: 100%; width: 20%; background: var(--mint); transition: width 0.2s ease, background 0.2s ease; }
+
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
 
-    .qr-wrap { margin-top: 14px; display: flex; align-items: center; gap: 14px; background: #fffdf8; border: 2px dashed var(--ink); border-radius: 16px; padding: 12px; }
-    .qr-wrap img { width: 96px; height: 96px; border-radius: 10px; border: 2px solid var(--ink); background: #fff; flex-shrink: 0; }
+    .qr-wrap {
+      margin-top: 14px; display: flex; align-items: center; gap: 14px;
+      background: #fffdf8; border: 2px dashed var(--ink); border-radius: 16px; padding: 12px;
+    }
+    .qr-wrap img {
+      width: 96px; height: 96px; border-radius: 10px; border: 2px solid var(--ink);
+      background: #fff; flex-shrink: 0;
+    }
 
+    /* Found Pet Mode */
     .found-shell { max-width: 480px; margin: 10px auto 0; }
-    .found-banner { background: var(--butter); border: var(--border); border-radius: 18px; box-shadow: var(--shadow-sm); padding: 10px 14px; text-align: center; font-weight: 800; margin-bottom: 14px; animation: stickerDrift 3.4s ease-in-out infinite; }
+    .found-banner {
+      background: var(--butter); border: var(--border); border-radius: 18px;
+      box-shadow: var(--shadow-sm); padding: 10px 14px; text-align: center;
+      font-weight: 800; margin-bottom: 14px;
+      animation: stickerDrift 3.4s ease-in-out infinite;
+    }
     .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
 
-    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; font-family: "Fredoka", sans-serif; font-size: 0.92rem; padding: 10px 18px; border-radius: 999px; box-shadow: 0 6px 18px rgba(0,0,0,0.22); z-index: 999; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--ink); color: #fff; font-family: "Fredoka", sans-serif;
+      font-size: 0.92rem; padding: 10px 18px; border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.22); z-index: 999;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
     .toast.show { opacity: 1; }
+
     .tiny-footer { text-align: center; margin-top: 22px; font-size: 0.82rem; font-weight: 700; color: var(--muted); }
   </style>
 </head>
 <body>
   <div class="container">
+    <!-- BUILDER MODE -->
     <div id="builderView">
       <header class="topbar">
         <div class="brand">
           <div class="brand-icon">🐾</div>
           <div>
             <h1>PawTag Studio</h1>
-            <p>Short-code &amp; compact NFC dog tag builder</p>
+            <p>Cute doodle NFC dog tag builder</p>
           </div>
         </div>
         <div class="topbar-actions">
@@ -241,10 +382,11 @@
       </header>
 
       <div class="bento-grid">
+        <!-- LEFT: FORM -->
         <section class="bento-card">
           <div class="section-head">
             <h2>🐶 Pet Profile Details</h2>
-            <span class="badge-pill">Short Code Ready</span>
+            <span class="badge-pill">Auto-saved locally</span>
           </div>
 
           <div class="form-grid">
@@ -256,12 +398,6 @@
             <div class="field full">
               <label>Card Theme Color</label>
               <div class="swatch-row" id="themePicker"></div>
-            </div>
-
-            <div class="field">
-              <label for="shortCode">Short Tag Code (optional)</label>
-              <input id="shortCode" type="text" placeholder="e.g. mochi01" maxlength="16" />
-              <span class="hint">Uses <code>?code=mochi01</code> if listed in <code>tags.json</code> on GitHub.</span>
             </div>
 
             <div class="field">
@@ -296,7 +432,7 @@
 
             <div class="field full">
               <label for="petTagline">Short Tagline</label>
-              <input id="petTagline" type="text" placeholder="Friendly floof!" maxlength="60" />
+              <input id="petTagline" type="text" placeholder="Friendly floof who loves belly rubs!" maxlength="70" />
             </div>
 
             <div class="field full">
@@ -311,11 +447,21 @@
 
             <div class="field full">
               <label for="petNotes">Allergies / Care Notes</label>
-              <textarea id="petNotes" placeholder="Allergic to chicken!" maxlength="140"></textarea>
+              <textarea id="petNotes" placeholder="Allergic to chicken! Please offer water and call my human." maxlength="160"></textarea>
+            </div>
+
+            <div class="field full">
+              <label for="petPhoto">Photo URL (optional)</label>
+              <input id="petPhoto" type="url" placeholder="https://i.imgur.com/example.jpg" />
+              <span class="hint">In <strong>Direct Link</strong> mode, long Instagram/Facebook CDN links are skipped automatically so your NFC tag stays short. In <strong>Short Code</strong> mode, any image link works inside <code>tags.json</code>!</span>
+              <div class="warn-box hidden" id="photoWarning">
+                ⚠️ This photo link is long or from an expiring social CDN (like Instagram/Facebook). It's skipped in Direct Link mode to keep your NFC link short—use <strong>Short Code</strong> mode (<code>tags.json</code>) or a short permanent link instead.
+              </div>
             </div>
           </div>
         </section>
 
+        <!-- RIGHT: PREVIEW + LINK GENERATOR -->
         <div class="right-stack">
           <section class="pet-card" id="previewCard">
             <div class="pet-avatar" id="prevAvatar">🐶</div>
@@ -339,12 +485,27 @@
               <span class="badge-pill" id="chipBadge">Fits NTAG215</span>
             </div>
 
+            <div class="mode-tabs" role="tablist">
+              <button class="mode-tab active" id="tabDirect" type="button">Direct Link (?pet=...)</button>
+              <button class="mode-tab" id="tabCode" type="button">Short Code (?code=...)</button>
+            </div>
+
+            <div id="codeModePanel" class="hidden">
+              <div class="field" style="margin-bottom: 8px;">
+                <label for="shortCode">Custom Tag Code</label>
+                <input id="shortCode" type="text" placeholder="e.g. mochi01" maxlength="16" />
+              </div>
+              <div class="code-tip-box">
+                Tiny link (~38 bytes — fits every NTAG213!). Click <strong>Copy tags.json</strong> below and paste it into a <code>tags.json</code> file in your GitHub repo root.
+              </div>
+            </div>
+
             <textarea class="url-box" id="generatedUrl" readonly></textarea>
 
             <div class="meter-wrap">
               <div class="meter-label">
                 <span id="byteCount">0 bytes</span>
-                <span id="chipGuide">NTAG213: 144 B • NTAG215: 504 B • NTAG216: 888 B</span>
+                <span>NTAG213: 144 B • NTAG215: 504 B • NTAG216: 888 B</span>
               </div>
               <div class="meter-bar"><div class="meter-fill" id="meterFill"></div></div>
             </div>
@@ -352,6 +513,7 @@
             <div class="btn-row">
               <button class="btn btn-mint" id="btnCopyUrl" type="button">📋 Copy Link</button>
               <button class="btn btn-sky" id="btnWriteNfc" type="button">📲 Write NFC</button>
+              <button class="btn btn-lavender btn-sm hidden" id="btnCopyJson" type="button">{ } Copy tags.json</button>
               <button class="btn btn-white btn-sm" id="btnReset" type="button">↺ Reset</button>
             </div>
 
@@ -359,34 +521,48 @@
               <img id="qrImg" alt="QR code preview for pet tag URL" />
               <div>
                 <h3 style="font-size: 1rem; margin-bottom: 4px;">Scan or Write to Tag</h3>
-                <p class="hint">In <strong>NFC Tools</strong>: Write → URL / URI → paste link → tap tag.</p>
+                <p class="hint">In <strong>NFC Tools</strong>: Write → Add a record → URL / URI → paste link → tap your 3D-printed tag.</p>
               </div>
             </div>
           </section>
         </div>
       </div>
+
       <p class="tiny-footer">Made with 🐾 for 3D-printed NFC dog tags • Zero backend required</p>
     </div>
 
+    <!-- FOUND PET DISPLAY MODE -->
     <div id="foundView" class="hidden">
       <div class="found-shell">
-        <div class="found-banner">🐾 Oh hi! You scanned my NFC dog tag — please help me get home!</div>
+        <div class="found-banner" id="foundBanner">🐾 Oh hi! You scanned my NFC dog tag — please help me get home!</div>
+
         <section class="pet-card" id="foundCard">
           <div class="pet-avatar" id="foundAvatar">🐶</div>
           <h1 class="pet-name" id="foundName">Mochi</h1>
           <div class="pet-meta" id="foundMeta"></div>
           <div class="pet-tagline" id="foundTagline"></div>
           <div class="pet-traits" id="foundTraits"></div>
+
           <div class="contact-grid">
             <a class="btn btn-mint" id="foundCallBtn" href="tel:">📞 Call Human</a>
             <a class="btn btn-sky" id="foundSmsBtn" href="sms:">💬 Send Text</a>
           </div>
+
           <div class="btn-row" style="margin-bottom: 12px;">
             <button class="btn btn-rose btn-block" id="btnShareGps" type="button">📍 Text My Current GPS Location</button>
           </div>
-          <div class="info-box"><strong>Owner Info</strong><div id="foundOwnerText"></div></div>
-          <div class="info-box" id="foundNotesBox"><strong>Important Notes</strong><div id="foundNotesText"></div></div>
+
+          <div class="info-box">
+            <strong>Owner Info</strong>
+            <div id="foundOwnerText"></div>
+          </div>
+
+          <div class="info-box" id="foundNotesBox">
+            <strong>Important Notes</strong>
+            <div id="foundNotesText"></div>
+          </div>
         </section>
+
         <div style="text-align: center; margin-top: 16px;">
           <button class="btn btn-white btn-sm" id="btnBackToBuilder" type="button">✏️ Create Your Own Pet Tag</button>
         </div>
@@ -406,12 +582,14 @@
       { name: "Rose", value: "#FFD6E0" }
     ];
     const TRAITS = ["Friendly", "Shy", "Loves Treats", "Microchipped", "Vaccinated", "Needs Meds"];
+
     const DEFAULT_STATE = {
-      code: "",
+      mode: "direct", // "direct" | "code"
+      code: "mochi01",
       name: "Mochi",
       breed: "Golden Retriever",
       age: "2 yrs • 18 kg",
-      tagline: "Friendly floof!",
+      tagline: "Friendly floof who loves belly rubs!",
       emoji: "🐶",
       theme: "#FFD6BA",
       traits: ["Friendly", "Microchipped"],
@@ -419,7 +597,8 @@
       phone: "+63 912 345 6789",
       social: "",
       address: "Buhangin, Davao City",
-      notes: "Allergic to chicken!"
+      notes: "Allergic to chicken!",
+      photo: ""
     };
 
     const $ = (id) => document.getElementById(id);
@@ -427,35 +606,76 @@
 
     function loadDraft() {
       try {
-        const s = localStorage.getItem("pawtag_draft_v3");
+        const s = localStorage.getItem("pawtag_draft_v4");
         return s ? { ...DEFAULT_STATE, ...JSON.parse(s) } : { ...DEFAULT_STATE };
-      } catch { return { ...DEFAULT_STATE }; }
+      } catch {
+        return { ...DEFAULT_STATE };
+      }
     }
 
     function saveDraft() {
-      try { localStorage.setItem("pawtag_draft_v3", JSON.stringify(state)); } catch {}
+      try {
+        localStorage.setItem("pawtag_draft_v4", JSON.stringify(state));
+      } catch {}
     }
 
     function showToast(msg) {
       const t = $("toast");
       t.textContent = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2000);
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function isBadPhotoUrl(url) {
+      if (!url) return false;
+      const lower = url.toLowerCase();
+      return (
+        url.length > 120 ||
+        lower.includes("fbcdn.net") ||
+        lower.includes("cdninstagram.com") ||
+        lower.includes("instagram.com")
+      );
+    }
+
+    function setAvatar(el, data, allowLongPhoto = false) {
+      const url = (data.photo || "").trim();
+      const canShow = url && (allowLongPhoto || !isBadPhotoUrl(url));
+      if (canShow) {
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = data.name || "Pet";
+        img.onerror = () => {
+          el.textContent = data.emoji || "🐶";
+        };
+        el.innerHTML = "";
+        el.appendChild(img);
+      } else {
+        el.textContent = data.emoji || "🐶";
+      }
     }
 
     function encodeCompactPayload(raw) {
       const compact = {};
       const map = [
-        ["n", raw.name], ["b", raw.breed], ["a", raw.age], ["t", raw.tagline],
+        ["n", raw.name],
+        ["b", raw.breed],
+        ["a", raw.age],
+        ["t", raw.tagline],
         ["e", raw.emoji === "🐶" ? "" : raw.emoji],
         ["tr", raw.traits?.length ? raw.traits : null],
-        ["o", raw.owner], ["ph", raw.phone], ["s", raw.social],
-        ["ad", raw.address], ["no", raw.notes],
+        ["o", raw.owner],
+        ["ph", raw.phone],
+        ["s", raw.social],
+        ["ad", raw.address],
+        ["no", raw.notes],
         ["c", raw.theme === "#FFD6BA" ? "" : raw.theme]
       ];
       for (const [k, v] of map) {
         if (Array.isArray(v) && v.length) compact[k] = v;
         else if (typeof v === "string" && v.trim()) compact[k] = v.trim();
+      }
+      if (raw.photo && !isBadPhotoUrl(raw.photo.trim())) {
+        compact.p = raw.photo.trim();
       }
       const bytes = new TextEncoder().encode(JSON.stringify(compact));
       let bin = "";
@@ -482,15 +702,23 @@
           phone: obj.ph || "",
           social: obj.s || "",
           address: obj.ad || "",
-          notes: obj.no || ""
+          notes: obj.no || "",
+          photo: obj.p || ""
         };
-      } catch { return null; }
+      } catch {
+        return null;
+      }
+    }
+
+    function getCleanCode() {
+      return (state.code || "pet01").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "") || "pet01";
     }
 
     function getShareUrl() {
       const base = window.location.origin + window.location.pathname;
-      const cleanCode = (state.code || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
-      if (cleanCode) return `${base}?code=${cleanCode}`;
+      if (state.mode === "code") {
+        return `${base}?code=${getCleanCode()}`;
+      }
       return `${base}?pet=${encodeCompactPayload(state)}`;
     }
 
@@ -509,6 +737,7 @@
       THEMES.forEach((th) => {
         const btn = document.createElement("button");
         btn.type = "button";
+        btn.title = th.name;
         btn.className = "swatch" + (state.theme === th.value ? " active" : "");
         btn.style.background = th.value;
         btn.onclick = () => { state.theme = th.value; saveDraft(); renderPickers(); updateAll(); };
@@ -531,21 +760,32 @@
     }
 
     function syncInputs() {
-      $("shortCode").value = state.code;
-      $("petName").value = state.name;
-      $("petBreed").value = state.breed;
-      $("petAge").value = state.age;
-      $("ownerName").value = state.owner;
-      $("ownerPhone").value = state.phone;
-      $("ownerSocial").value = state.social;
-      $("petTagline").value = state.tagline;
-      $("ownerAddress").value = state.address;
-      $("petNotes").value = state.notes;
+      $("shortCode").value = state.code || "";
+      $("petName").value = state.name || "";
+      $("petBreed").value = state.breed || "";
+      $("petAge").value = state.age || "";
+      $("ownerName").value = state.owner || "";
+      $("ownerPhone").value = state.phone || "";
+      $("ownerSocial").value = state.social || "";
+      $("petTagline").value = state.tagline || "";
+      $("ownerAddress").value = state.address || "";
+      $("petNotes").value = state.notes || "";
+      $("petPhoto").value = state.photo || "";
     }
 
     function updateAll() {
+      const isCodeMode = state.mode === "code";
+      $("tabDirect").classList.toggle("active", !isCodeMode);
+      $("tabCode").classList.toggle("active", isCodeMode);
+      $("codeModePanel").classList.toggle("hidden", !isCodeMode);
+      $("btnCopyJson").classList.toggle("hidden", !isCodeMode);
+
+      const badPhoto = isBadPhotoUrl((state.photo || "").trim());
+      $("photoWarning").classList.toggle("hidden", !(badPhoto && !isCodeMode));
+
+      // Live preview
       $("previewCard").style.background = state.theme;
-      $("prevAvatar").textContent = state.emoji || "🐶";
+      setAvatar($("prevAvatar"), state, true);
       $("prevName").textContent = state.name || "Your Pet";
       $("prevMeta").textContent = [state.breed, state.age].filter(Boolean).join(" • ") || "Add breed or age";
       $("prevTagline").textContent = state.tagline || "Friendly pet looking for their human!";
@@ -553,6 +793,7 @@
       $("prevOwner").textContent = [state.owner, state.phone].filter(Boolean).join(" • ") || "Add owner contact";
       $("prevNotes").textContent = state.notes || "No special notes";
 
+      // URL & capacity meter
       const url = getShareUrl();
       $("generatedUrl").value = url;
       const bytes = new TextEncoder().encode(url).length;
@@ -560,27 +801,30 @@
       $("meterFill").style.width = `${Math.min(100, Math.round((bytes / 888) * 100))}%`;
 
       const badge = $("chipBadge");
-      if (bytes <= 144) { badge.textContent = "Fits NTAG213 ✓"; badge.style.background = "#C9F2E3"; }
-      else if (bytes <= 504) { badge.textContent = "Fits NTAG215 ✓"; badge.style.background = "#FFF1B8"; }
-      else if (bytes <= 888) { badge.textContent = "Needs NTAG216"; badge.style.background = "#FFD6BA"; }
-      else { badge.textContent = "Too long!"; badge.style.background = "#FFD6E0"; }
+      const fill = $("meterFill");
+      if (bytes <= 144) { badge.textContent = "Fits NTAG213 ✓"; badge.style.background = "#C9F2E3"; fill.style.background = "#6BD6B0"; }
+      else if (bytes <= 504) { badge.textContent = "Fits NTAG215 ✓"; badge.style.background = "#FFF1B8"; fill.style.background = "#FFD166"; }
+      else if (bytes <= 888) { badge.textContent = "Needs NTAG216"; badge.style.background = "#FFD6BA"; fill.style.background = "#FF9F68"; }
+      else { badge.textContent = "Too long!"; badge.style.background = "#FFD6E0"; fill.style.background = "#FF6B8B"; }
 
       $("qrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(url)}`;
     }
 
-    function showFoundView(data) {
+    function showFoundView(data, bannerText) {
       $("builderView").classList.add("hidden");
       $("foundView").classList.remove("hidden");
+      if (bannerText) $("foundBanner").textContent = bannerText;
+
       $("foundCard").style.background = data.theme || "#FFD6BA";
-      $("foundAvatar").textContent = data.emoji || "🐶";
-      $("foundName").textContent = data.name;
+      setAvatar($("foundAvatar"), data, true);
+      $("foundName").textContent = data.name || "Mystery Pup";
       $("foundMeta").textContent = [data.breed, data.age].filter(Boolean).join(" • ");
       $("foundTagline").textContent = data.tagline || "";
       $("foundTagline").classList.toggle("hidden", !data.tagline);
       $("foundTraits").innerHTML = (data.traits || []).map((t) => `<span class="pet-trait-pill">${t}</span>`).join("");
 
       const cleanPhone = (data.phone || "").replace(/[^\d+]/g, "");
-      const smsMsg = encodeURIComponent(`Hi ${data.owner || ""}! I found ${data.name}.`);
+      const smsMsg = encodeURIComponent(`Hi ${data.owner || ""}! I found ${data.name || "your pet"} by scanning their NFC dog tag.`);
       $("foundCallBtn").href = cleanPhone ? `tel:${cleanPhone}` : "#";
       $("foundSmsBtn").href = cleanPhone ? `sms:${cleanPhone}?body=${smsMsg}` : "#";
 
@@ -590,68 +834,148 @@
         data.social ? `Social: ${data.social}` : "",
         data.address ? `Area: ${data.address}` : ""
       ].filter(Boolean);
-      $("foundOwnerText").innerHTML = lines.join("<br>") || "No contact info.";
+      $("foundOwnerText").innerHTML = lines.join("<br>") || "No contact info provided yet.";
+
       $("foundNotesBox").classList.toggle("hidden", !data.notes);
       $("foundNotesText").textContent = data.notes;
 
       $("btnShareGps").onclick = () => {
-        if (!navigator.geolocation) return showToast("GPS unavailable.");
-        navigator.geolocation.getCurrentPosition((pos) => {
-          const maps = `https://maps.google.com/?q=${pos.coords.latitude.toFixed(5)},${pos.coords.longitude.toFixed(5)}`;
-          window.location.href = `sms:${cleanPhone}?body=${encodeURIComponent(`Found ${data.name}: ${maps}`)}`;
-        }, () => showToast("Location blocked."));
+        if (!cleanPhone) return showToast("No phone number saved on this tag.");
+        if (!navigator.geolocation) return showToast("GPS unavailable on this device.");
+        showToast("Getting GPS location...");
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const maps = `https://maps.google.com/?q=${pos.coords.latitude.toFixed(5)},${pos.coords.longitude.toFixed(5)}`;
+            window.location.href = `sms:${cleanPhone}?body=${encodeURIComponent(`Hi ${data.owner || ""}! I found ${data.name}. Location: ${maps}`)}`;
+          },
+          () => showToast("Location permission denied.")
+        );
       };
     }
 
-    async function copyUrl() {
-      try { await navigator.clipboard.writeText($("generatedUrl").value); showToast("Copied! 🐾"); }
-      catch { $("generatedUrl").select(); document.execCommand("copy"); showToast("Copied!"); }
+    async function copyText(text, msg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(msg);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast(msg);
+      }
     }
 
+    // Tabs
+    $("tabDirect").onclick = () => { state.mode = "direct"; saveDraft(); updateAll(); };
+    $("tabCode").onclick = () => { state.mode = "code"; saveDraft(); updateAll(); };
+
+    // Copy buttons
+    $("btnCopyUrl").onclick = () => copyText($("generatedUrl").value, "NFC link copied! 🐾");
+    $("btnCopyTop").onclick = () => copyText($("generatedUrl").value, "NFC link copied! 🐾");
+    $("btnCopyJson").onclick = () => {
+      const entry = {
+        [getCleanCode()]: {
+          name: state.name,
+          breed: state.breed,
+          age: state.age,
+          tagline: state.tagline,
+          emoji: state.emoji,
+          theme: state.theme,
+          traits: state.traits,
+          owner: state.owner,
+          phone: state.phone,
+          social: state.social,
+          address: state.address,
+          notes: state.notes,
+          photo: state.photo
+        }
+      };
+      copyText(JSON.stringify(entry, null, 2), "Copied tags.json entry! 📄");
+    };
+
+    // Input bindings
     [
       ["shortCode", "code"], ["petName", "name"], ["petBreed", "breed"], ["petAge", "age"],
       ["ownerName", "owner"], ["ownerPhone", "phone"], ["ownerSocial", "social"],
-      ["petTagline", "tagline"], ["ownerAddress", "address"], ["petNotes", "notes"]
+      ["petTagline", "tagline"], ["ownerAddress", "address"], ["petNotes", "notes"],
+      ["petPhoto", "photo"]
     ].forEach(([id, key]) => {
-      $(id).addEventListener("input", (e) => { state[key] = e.target.value; saveDraft(); updateAll(); });
+      $(id).addEventListener("input", (e) => {
+        state[key] = e.target.value;
+        saveDraft();
+        updateAll();
+      });
     });
 
-    $("btnCopyUrl").onclick = copyUrl;
-    $("btnCopyTop").onclick = copyUrl;
-    $("btnReset").onclick = () => { state = { ...DEFAULT_STATE }; saveDraft(); syncInputs(); renderPickers(); updateAll(); };
-    $("btnPreviewFound").onclick = () => showFoundView(state);
+    $("btnReset").onclick = () => {
+      state = { ...DEFAULT_STATE };
+      saveDraft();
+      syncInputs();
+      renderPickers();
+      updateAll();
+      showToast("Reset to Mochi sample!");
+    };
+
+    $("btnPreviewFound").onclick = () => showFoundView(state, "👀 Preview: What someone sees when scanning your NFC tag");
+
     $("btnBackToBuilder").onclick = () => {
       window.history.replaceState({}, "", window.location.pathname);
       $("foundView").classList.add("hidden");
       $("builderView").classList.remove("hidden");
     };
+
     $("btnWriteNfc").onclick = async () => {
-      if (!("NDEFReader" in window)) return showToast("Use NFC Tools app on iPhone/Android.");
+      if (!("NDEFReader" in window)) {
+        showToast("Use the free NFC Tools app on iPhone/Android to write!");
+        return;
+      }
       try {
         const ndef = new NDEFReader();
         await ndef.write({ records: [{ recordType: "url", data: $("generatedUrl").value }] });
         showToast("Written to NFC tag! 🎉");
-      } catch { showToast("NFC write canceled."); }
+      } catch {
+        showToast("NFC write canceled or tag out of range.");
+      }
     };
 
+    // Boot
     (async () => {
       const params = new URLSearchParams(window.location.search);
       const code = params.get("code");
       const pet = params.get("pet");
+
       if (code) {
         try {
           const res = await fetch("./tags.json", { cache: "no-store" });
           if (res.ok) {
             const map = await res.json();
-            if (map[code]) return showFoundView(map[code]);
+            if (map[code]) {
+              showFoundView(map[code]);
+              return;
+            }
           }
         } catch {}
+        showFoundView(
+          { name: "Tag Not Linked Yet", emoji: "🏷️", theme: "#FFF1B8", tagline: `Code "${code}" was not found in tags.json yet.`, notes: "Add this code to tags.json in your GitHub repo to activate this tag." },
+          "⚠️ Unlinked NFC tag code"
+        );
+        return;
       }
+
       if (pet) {
         const decoded = decodePayload(pet);
-        if (decoded) return showFoundView(decoded);
+        if (decoded) {
+          showFoundView(decoded);
+          return;
+        }
       }
-      syncInputs(); renderPickers(); updateAll();
+
+      syncInputs();
+      renderPickers();
+      updateAll();
     })();
   </script>
 </body>
